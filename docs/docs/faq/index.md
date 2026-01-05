@@ -120,3 +120,21 @@ ___
     - [Dual-publishing mode](https://qodo-merge-docs.qodo.ai/tools/improve/#dual-publishing-mode)
     - [Interactive usage](https://qodo-merge-docs.qodo.ai/core-abilities/interactivity/)
 ___
+
+??? note "Q: Does the review tool analyze files individually or all files together?"
+    #### Answer:<span style="display:none;">8</span>
+
+    The `review` tool analyzes **all files in the PR together** as a comprehensive, multi-file review. This approach provides several advantages:
+
+    - **Contextual understanding**: The AI can understand how changes in one file affect other files
+    - **Cross-file dependencies**: Detects issues that span multiple files
+    - **Holistic feedback**: Provides insights about the overall design and architecture of the changes
+    - **Better security analysis**: Can identify security issues that might only be apparent when viewing multiple files together
+
+    This multi-file approach allows the tool to provide more meaningful and context-aware feedback compared to reviewing files in isolation. The AI considers the entire PR as a cohesive unit of change, understanding the relationships and interactions between modified files.
+
+    If you want to focus the review on specific files, you can use the `extra_instructions` configuration option:
+    ```
+    /review --pr_reviewer.extra_instructions="focus on the changes in file X.py and Y.js"
+    ```
+___

@@ -4,6 +4,15 @@ The `review` tool scans the PR code changes, and generates feedback about the PR
 <br>
 The tool can be triggered automatically every time a new PR is [opened](../usage-guide/automations_and_usage.md#github-app-automatic-tools-when-a-new-pr-is-opened), or can be invoked manually by commenting on any PR:
 
+!!! info "Review Scope: Multi-File Analysis"
+    The `review` tool analyzes **all files in the PR together** in a single comprehensive review. This allows the AI to understand the full context of changes across multiple files and how they interact with each other. The review considers:
+    
+    - Cross-file dependencies and interactions
+    - Overall PR coherence and design
+    - Impact of changes across the entire codebase
+    
+    This holistic approach provides more meaningful feedback compared to reviewing files in isolation.
+
 ```
 /review
 ```
